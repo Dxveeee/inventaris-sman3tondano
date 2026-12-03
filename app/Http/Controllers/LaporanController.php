@@ -139,14 +139,14 @@ class LaporanController extends Controller
         if ($request->filled('kategori')) {
             $kat = Kategori::find($request->kategori);
             if ($kat) {
-                $filters['kategori'] = $kat->nama_kategori;
+                $filters['kategori'] = $kat->nama;
             }
         }
 
         if ($request->filled('lokasi')) {
             $lok = Lokasi::find($request->lokasi);
             if ($lok) {
-                $filters['lokasi'] = $lok->nama_lokasi;
+                $filters['lokasi'] = $lok->nama;
             }
         }
 
