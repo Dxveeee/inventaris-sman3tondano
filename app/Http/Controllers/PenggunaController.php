@@ -38,10 +38,17 @@ class PenggunaController extends Controller
      */
     public function store(Request $request)
     {
+        $request->validate([
+            'name'     => ['required', 'string', 'max:255'],
+            'email'    => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
+            'role'     => ['required', 'in:admin,kepala_sekolah'],
+            'password' => ['required', 'string', 'min:8'],
+        ]);
+
         User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'role' => $request->role,
+            'name'     => $request->name,
+            'email'    => $request->email,
+            'role'     => $request->role,
             'password' => Hash::make($request->password),
         ]);
 
@@ -92,6 +99,8 @@ class PenggunaController extends Controller
      */
     public function destroy($id)
     {
+        abort_if((int) $id === auth()->id(), 403, 'Tidak dapat menghapus akun sendiri.');
+
         User::findOrFail($id)->delete();
 
         return back()->with('success', 'Pengguna berhasil dihapus');
