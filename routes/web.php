@@ -125,21 +125,23 @@ Route::middleware(['auth', 'role:admin,kepala_sekolah'])->group(function () {
     Route::get('/kepala/dashboard', fn() => redirect()->route('admin.dashboard'))
          ->name('kepala.dashboard');
 
-    Route::get('/admin/kategori', [KategoriController::class, 'index'])->name('admin.kategori.index');
-    Route::post('/admin/kategori', [KategoriController::class, 'store'])->name('admin.kategori.store');
-    Route::put('/admin/kategori/{id}', [KategoriController::class, 'update'])->name('admin.kategori.update');
-    Route::delete('/admin/kategori/{id}', [KategoriController::class, 'destroy'])->name('admin.kategori.destroy');
-    Route::resource('admin/lokasi', LokasiController::class)->names('admin.lokasi');
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/admin/kategori', [KategoriController::class, 'index'])->name('admin.kategori.index');
+        Route::post('/admin/kategori', [KategoriController::class, 'store'])->name('admin.kategori.store');
+        Route::put('/admin/kategori/{id}', [KategoriController::class, 'update'])->name('admin.kategori.update');
+        Route::delete('/admin/kategori/{id}', [KategoriController::class, 'destroy'])->name('admin.kategori.destroy');
+        Route::resource('admin/lokasi', LokasiController::class)->names('admin.lokasi');
 
-    Route::resource('admin/pengguna', PenggunaController::class)->names('admin.pengguna');
-    Route::get('/admin/pengguna', [PenggunaController::class, 'index'])
-        ->name('admin.pengguna.index');
+        Route::resource('admin/pengguna', PenggunaController::class)->names('admin.pengguna');
+        Route::get('/admin/pengguna', [PenggunaController::class, 'index'])
+            ->name('admin.pengguna.index');
 
-    Route::post('/admin/pengguna', [PenggunaController::class, 'store'])
-        ->name('admin.pengguna.store');
+        Route::post('/admin/pengguna', [PenggunaController::class, 'store'])
+            ->name('admin.pengguna.store');
 
-    Route::delete('/admin/pengguna/{id}', [PenggunaController::class, 'destroy'])
-        ->name('admin.pengguna.destroy');
+        Route::delete('/admin/pengguna/{id}', [PenggunaController::class, 'destroy'])
+            ->name('admin.pengguna.destroy');
+    });
 
     // Admin peminjaman routes
     Route::get('/admin/peminjaman', [AdminPeminjamanController::class, 'index'])
